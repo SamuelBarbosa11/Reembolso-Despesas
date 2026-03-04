@@ -6,6 +6,7 @@ const expenseList = document.querySelector('aside ul');
 const expensesQuantity = document.querySelector('aside header p span');
 const expensesTotal = document.querySelector('aside header h2');
 
+// Corrige o valor da despesa a cada input
 amount.oninput = function() {
 
     let value = amount.value.replace(/\D/g, "");
@@ -25,6 +26,7 @@ function formatCurrencyBRL(value) {
     return value;
 }
 
+// Click no "adicionar Despesa" cria um objeto para o novo item
 form.onsubmit = function(event) {
     event.preventDefault() // previne comportamento padrão(recarregar pagina)
 
@@ -83,6 +85,9 @@ function expenseAdd(newExpense) {
         // Colocando na lista
         expenseList.append(expenseItem);
 
+        // Limpa os inputs
+        formClear();
+
         // Atualiza os totais
         updateTotals();
 
@@ -127,4 +132,25 @@ function updateTotals() {
         console.log(error);
         alert("Não foi possível atualizar os totais");
     }
+}
+
+// Evento de click nos itens da lista
+expenseList.addEventListener("click", function(event) {
+    // Click no X de remover item
+    if (event.target.classList.contains("remove-icon")) {
+        // Obtém a li pai do elemento clicado
+        const item = event.target.closest(".expense");
+        item.remove();
+        updateTotals();
+    }
+})
+
+// Função de limpar os inputs
+function formClear() {
+    expense.value = "";
+    category.value = "";
+    amount.value = "";
+
+    // Coloca o foco no input de amount
+    expense.focus();
 }
